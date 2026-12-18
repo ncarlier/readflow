@@ -29,10 +29,7 @@ func HTML2Text(content string) (string, error) {
 			if token.Data == "script" {
 				continue
 			}
-			content := html.UnescapeString(string(tokenizer.Text()))
-			if content != "" {
-				text.WriteString(content)
-			}
+			text.Write(tokenizer.Text())
 			if newLineTags.MatchString(token.Data) {
 				text.WriteString("\n")
 			}
